@@ -1,6 +1,6 @@
 (function () {
   var YM = 113894003, REF = "fastgame777.xyz/9M8hLa";
-  function goal(name) { if (window.ym) try { ym(YM, "reachGoal", name); } catch (e) {} }
+  function goal(name, params) { if (window.ym) try { ym(YM, "reachGoal", name, params || {}); } catch (e) {} }
 
   var auto = document.getElementById("lb-bonus-modal");
   var autoOnce = auto && auto.getAttribute("data-lb-modal-auto") === "once";
@@ -59,7 +59,15 @@
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href]");
     if (!a || a.href.indexOf(REF) < 0) return;
-    goal(a.closest(".lb-modal") ? "bait_click" : a.closest(".lb-stick") ? "stick_click" : "ref_click");
+    var section = a.closest("header, section");
+    var placement = a.closest(".lb-modal") ? "modal"
+      : a.closest(".lb-stick") ? "mobile_stick"
+      : a.closest("header") ? "header"
+      : section && (section.id || section.className.split(" ")[0]) || "page";
+    goal(a.closest(".lb-modal") ? "bait_click" : a.closest(".lb-stick") ? "stick_click" : "ref_click", {
+      placement: placement,
+      path: window.location.pathname
+    });
   }, true);
 
   // нижняя кнопка на телефоне, появляется после первого экрана
